@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop robot arm | Kinematics study</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4ff;color:#12203b;font:16px/1.55 system-ui;margin:0;padding:4vh 4vw}
+main{max-width:800px;background:white;margin:auto;padding:clamp(16px,3.6vw,35px);border-radius:16px}
+h1{margin:0;font-size:clamp(24px,5vw,34px);letter-spacing:-.045em}
+canvas{width:100%;height:auto;background:linear-gradient(#1951ee11 1px,transparent 1px),linear-gradient(90deg,#1951ee11 1px,transparent 1px);background-size:28px 28px}
+input{width:100%;accent-color:#2355df}output{font:600 15px/1.55 monospace;color:#1539a7;display:block;margin:10px 0}p{margin:8px auto 16px;color:#43526a}
+</style></head><body><main>
+<h1>Desktop robot arm</h1>
+<p>Move the linkage through an illustrative trajectory. All lengths are in drawing units.</p>
+<canvas width="640" height="480" aria-label="Concept drawing of a robot arm and gripper"></canvas>
+<label for="phase">Trajectory phase</label><input id="phase" type="range" min="0" max="360" value="0">
+<output for="phase"></output>
+<script src="arm.js"></script>
+<script>
+const slider=document.querySelector("input");
+function show(){
+ const r=Math.PI/180, t=Number(slider.value)*r;
+ drawArm(document.querySelector("canvas"), t);
+ const angles=[115+4*Math.sin(t),4+5*Math.sin(t+.42),-54+7*Math.sin(t-.65)];
+ let x=0,z=105;
+ [219,342,98].forEach((length,i)=>{x+=length*Math.cos(angles[i]*r);z+=length*Math.sin(angles[i]*r)});
+ document.querySelector("output").textContent=slider.value+"°   ·   Gripper   x = "+x.toFixed(1)+"   z = "+z.toFixed(1);
+}
+slider.addEventListener('input',show);window.addEventListener('resize',show);show();
+</script></main></body></html>
